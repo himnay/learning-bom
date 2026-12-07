@@ -2,7 +2,8 @@
 
 <img src="image/maven-logo.png" alt="logo" width="80"/>
 
-## <span style="color:hsl(190,80%,58%)">Table of contents</span>
+<a id="table-of-contents"></a>
+## <span style="color:hsl(190,80%,58%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of contents"></a></span>
 
 1. 🔨 [The problem: dependency version sprawl across a multi-repo organization](#1-the-problem-dependency-version-sprawl-across-a-multi-repo-organization)
 2. 🔨 [How Maven's `<dependencyManagement>` + `scope=import` mechanism actually works](#2-how-mavens-dependencymanagement--scopeimport-mechanism-actually-works)
@@ -32,7 +33,7 @@ This document covers:
 ---
 
 <a id="1-the-problem-dependency-version-sprawl-across-a-multi-repo-organization"></a>
-## <span style="color:hsl(327,80%,58%)">1. 🔨 The problem: dependency version sprawl across a multi-repo organization</span>
+## <span style="color:hsl(327,80%,58%)">1. 🔨 <a name="h-01-the-problem-dependency-version-sprawl-across-a-multi-repo-organization"><img src="images/icons/heading/README/01-the-problem-dependency-version-sprawl-across-a-multi-repo-organization.svg" height="36" align="middle" alt="The problem: dependency version sprawl across a multi-repo organization"></a></span>
 
 - This workspace is not one monolith — roughly twenty independent Maven repos, each with its own `pom.xml`, built and released independently.
 - They share a substantial overlapping set of third-party libraries: every repo needs Spring Boot, most need Spring AI and/or LangChain4j, several need Testcontainers, Resilience4j, Shedlock, or PDFBox/POI/Tesseract.
@@ -56,7 +57,7 @@ This document covers:
 ---
 
 <a id="2-how-mavens-dependencymanagement--scopeimport-mechanism-actually-works"></a>
-## <span style="color:hsl(105,80%,58%)">2. 🔨 How Maven's `<dependencyManagement>` + `scope=import` mechanism actually works</span>
+## <span style="color:hsl(105,80%,58%)">2. 🔨 <a name="h-02-how-maven-s-scope-import-mechanism-actually-works"><img src="images/icons/heading/README/02-how-maven-s-scope-import-mechanism-actually-works.svg" height="36" align="middle" alt="How Maven&#x27;s  + scope=import mechanism actually works"></a></span>
 
 Maven has two related-but-distinct concepts that are frequently confused:
 
@@ -105,7 +106,7 @@ A plain `<dependency>` entry inside `<dependencyManagement>` can point at anothe
 ---
 
 <a id="3-how-this-bom-is-structured-section-by-section"></a>
-## <span style="color:hsl(295,80%,58%)">3. 🔨 How this BOM is structured, section by section</span>
+## <span style="color:hsl(295,80%,58%)">3. 🔨 <a name="h-03-how-this-bom-is-structured-section-by-section"><img src="images/icons/heading/README/03-how-this-bom-is-structured-section-by-section.svg" height="36" align="middle" alt="How this BOM is structured, section by section"></a></span>
 
 The full `pom.xml` is a `<properties>` block of versions plus one `<dependencyManagement>` block. It has no section comments; the walkthrough below groups its entries by area.
 
@@ -224,7 +225,7 @@ Separately, further down the file:
 ---
 
 <a id="4-deliberately-held-back-versions--and-why"></a>
-## <span style="color:hsl(335,80%,58%)">4. 🏷️ Deliberately held-back versions — and why</span>
+## <span style="color:hsl(335,80%,58%)">4. 🏷️ <a name="h-04-deliberately-held-back-versions-and-why"><img src="images/icons/heading/README/04-deliberately-held-back-versions-and-why.svg" height="36" align="middle" alt="Deliberately held-back versions — and why"></a></span>
 
 - ***As of 3.0.1 (Sept 2026) one line is held — by Spring Cloud, not by this BOM.*** Resilience4j follows `spring-cloud-dependencies` (2.3.0) until Spring Cloud CircuitBreaker moves off `resilience4j-spring-boot3` (§4.1). Every other property is on the latest GA. The historical pins below are kept as a record of *why* each upgrade needed (or still needs) a code change.
 
@@ -253,7 +254,7 @@ Separately, further down the file:
 ---
 
 <a id="5-position-in-the-workspaces-three-tier-dependency-management-chain"></a>
-## <span style="color:hsl(165,80%,58%)">5. 🔨 Position in the workspace's three-tier dependency-management chain</span>
+## <span style="color:hsl(165,80%,58%)">5. 🔨 <a name="h-05-position-in-the-workspace-s-three-tier-dependency-management-chain"><img src="images/icons/heading/README/05-position-in-the-workspace-s-three-tier-dependency-management-chain.svg" height="36" align="middle" alt="Position in the workspace&#x27;s three-tier dependency-management chain"></a></span>
 
 - This BOM is never a Maven `<parent>` of anything — `pom`-packaged, only ever `scope=import`-ed.
 - The **parent/child inheritance chain** and the **BOM import** are two separate mechanisms that compose, as described in §2.3:
@@ -319,7 +320,7 @@ flowchart LR
 ---
 
 <a id="6-how-to-import-already-wired--service-repos-should-not-repeat-this"></a>
-## <span style="color:hsl(217,80%,58%)">6. 🚀 How to import (already wired — service repos should not repeat this)</span>
+## <span style="color:hsl(217,80%,58%)">6. 🚀 <a name="h-06-how-to-import-already-wired-service-repos-should-not-repeat-this"><img src="images/icons/heading/README/06-how-to-import-already-wired-service-repos-should-not-repeat-this.svg" height="36" align="middle" alt="How to import (already wired — service repos should not repeat this)"></a></span>
 
 - `super-pom` already performs this import; leaf repos should never need to add it themselves — they simply inherit `super-pom` as their `<parent>`:
 
@@ -343,7 +344,7 @@ flowchart LR
 ---
 
 <a id="7-how-to-add-a-new-managed-dependency"></a>
-## <span style="color:hsl(355,80%,58%)">7. 🔨 How to add a new managed dependency</span>
+## <span style="color:hsl(355,80%,58%)">7. 🔨 <a name="h-07-how-to-add-a-new-managed-dependency"><img src="images/icons/heading/README/07-how-to-add-a-new-managed-dependency.svg" height="36" align="middle" alt="How to add a new managed dependency"></a></span>
 
 1. **Add a version property** to `<properties>`, following the existing `<artifactId>.version` convention (e.g. `<my-lib.version>1.2.3</my-lib.version>`).
 2. **Add the dependency** under `<dependencyManagement><dependencies>`, next to the entries of the same area (§3 lists the groups).
@@ -363,7 +364,7 @@ flowchart LR
 ---
 
 <a id="8-quick-reference--all-managed-dependencies"></a>
-## <span style="color:hsl(132,80%,58%)">8. 🔨 Quick reference — all managed dependencies</span>
+## <span style="color:hsl(132,80%,58%)">8. 🔨 <a name="h-08-quick-reference-all-managed-dependencies"><img src="images/icons/heading/README/08-quick-reference-all-managed-dependencies.svg" height="36" align="middle" alt="Quick reference — all managed dependencies"></a></span>
 
 ### <span style="color:hsl(270,80%,58%)">Platform BOMs (import order matters — first declaration wins on overlapping coordinates)</span>
 
@@ -403,7 +404,7 @@ flowchart LR
 ---
 
 <a id="9-versioning-policy-for-this-bom-itself"></a>
-## <span style="color:hsl(185,80%,58%)">9. 🔨 Versioning policy for this BOM itself</span>
+## <span style="color:hsl(185,80%,58%)">9. 🔨 <a name="h-09-versioning-policy-for-this-bom-itself"><img src="images/icons/heading/README/09-versioning-policy-for-this-bom-itself.svg" height="36" align="middle" alt="Versioning policy for this BOM itself"></a></span>
 
 `learning-bom`'s own `<version>` follows semantic versioning as a signal to `super-pom` (its sole consumer):
 
