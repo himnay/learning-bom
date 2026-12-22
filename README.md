@@ -280,7 +280,7 @@ flowchart TD
         A2["Individually managed:<br/>shedlock 7.11.0<br/>pdfbox 3.0.8 · poi-ooxml 6.0.0 · tess4j 5.21.0<br/>anthropic-java 3.7.0 · avro 1.12.2<br/>confluent 8.4.1 · springdoc 3.2.0 · jolokia 2.6.5 · ..."]
     end
 
-    SP["super-pom  (com.org.llm:super-pom)<br/>learning-* repos on 1.2.2 (Java 27, BOM 3.1.1)<br/>llm-* repos on 1.1.4 (Java 25, BOM 3.0.1)<br/>parent = spring-boot-starter-parent<br/>imports learning-bom via &lt;dependencyManagement&gt;<br/>+ wires shared build plugins"]
+    SP["super-pom  (com.org.llm:super-pom)<br/>all learning-* and llm-* repos on 1.2.2 (Java 27, BOM 3.1.1)<br/>parent = spring-boot-starter-parent<br/>imports learning-bom via &lt;dependencyManagement&gt;<br/>+ wires shared build plugins"]
 
     BOM -- "scope=import<br/>(dependencyManagement only, no code)" --> SP
 
