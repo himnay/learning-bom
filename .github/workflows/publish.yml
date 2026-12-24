@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           java-version: '27'
-          distribution: 'temurin'
+          distribution: 'zulu'
           server-id: github
       - name: Check whether this version is published
         id: version
