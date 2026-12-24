@@ -82,6 +82,8 @@
                 <version>${spring-boot-admin.version}</version>
             </dependency>
 
+            <!-- Spring Boot manages ojdbc17 too, and super-pom inherits Boot's version from its parent, which beats
+                 an imported BOM. This version therefore only reaches a project that imports this BOM and has no Spring Boot parent. -->
             <dependency>
                 <groupId>com.oracle.database.jdbc</groupId>
                 <artifactId>ojdbc17</artifactId>
