@@ -110,17 +110,7 @@ Maven does not report that it ignored the others. Two consequences are easy to m
 <a id="3-where-does-this-bom-sit"></a>
 ## <span style="color:hsl(100,80%,58%)">3. 🏗️ <a name="h-03-where-does-this-bom-sit"><img src="images/icons/heading/README/03-where-does-this-bom-sit.svg" height="36" align="middle" alt="Where does this BOM sit?"></a></span>
 
-```mermaid
-flowchart TD
-    boot["spring-boot-starter-parent 4.1.2"]
-    bom["learning-bom 3.1.1<br/>(this repo)"]
-    super["super-pom 1.2.2"]
-    leaf["a project, for example llm-rag"]
-
-    boot -->|"parent of: its versions win"| super
-    bom -->|"imported by: adds the rest"| super
-    super -->|"parent of"| leaf
-```
+<img src="images/diagrams/readme-01-where-does-this-bom-sit.jpg" width="566" alt="Where does this BOM sit?">
 
 | Step                                                        | What it contributes                                                                                |
 |-------------------------------------------------------------|----------------------------------------------------------------------------------------------------|

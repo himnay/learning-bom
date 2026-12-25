@@ -1,0 +1,9 @@
+flowchart TD
+    boot["spring-boot-starter-parent 4.1.2"]
+    bom["learning-bom 3.1.1<br/>(this repo)"]
+    super["super-pom 1.2.2"]
+    leaf["a project, for example llm-rag"]
+
+    boot -->|"parent of: its versions win"| super
+    bom -->|"imported by: adds the rest"| super
+    super -->|"parent of"| leaf
