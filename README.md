@@ -112,12 +112,19 @@ Maven does not report that it ignored the others. Two consequences are easy to m
 
 <img src="images/diagrams/readme-01-where-does-this-bom-sit.jpg" width="566" alt="Where does this BOM sit?">
 
+<img src="images/tables/README/where-does-this-bom-sit.webp" width="700" alt="Table: Where does this BOM sit? (spring-boot-starter-parent, learning-bom, super-pom, A project)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Where does this BOM sit? -->
 | Step                                                        | What it contributes                                                                                |
 |-------------------------------------------------------------|----------------------------------------------------------------------------------------------------|
 | `spring-boot-starter-parent`                                | Spring Boot's plugin settings and the versions of everything Spring Boot manages                   |
 | `learning-bom`                                              | Versions of Spring Cloud, Spring AI, LangChain4j and the single libraries in section 4             |
 | [`super-pom`](https://github.com/himnay/super-pom#readme)   | Joins the two, and adds the Java version (27) and the shared build plugins                         |
 | A project                                                   | Names `super-pom` as its parent and lists dependencies without versions. It never mentions the BOM |
+
+</details>
 
 So a new project needs only this in its `pom.xml`. After that it can use every library of section 4 without a
 version:
@@ -151,12 +158,19 @@ Neither POM is on Maven Central. On a new machine, first check out this repo and
 
 Because the parent wins, a change to these properties in this repo alone has no effect on the projects:
 
+<img src="images/tables/README/four-entries-here-do-not-decide-the-version.webp" width="700" alt="Table: Four entries here do not decide the version (spring-boot.version, testcontainers.version, micrometer-context-propagation.version, ojdbc.version)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Four entries here do not decide the version -->
 | Property here            | What decides it instead                      | What projects get today (Dec 2026)      |
 |--------------------------|----------------------------------------------|-----------------------------------------|
 | `spring-boot.version`    | The parent version in `super-pom`            | 4.1.2, the same as here                 |
 | `testcontainers.version` | Spring Boot, which manages Testcontainers too | 2.0.5, the same as here                |
 | `micrometer-context-propagation.version` | Spring Boot, through Micrometer | 1.2.1, the same as here               |
 | `ojdbc.version`          | Spring Boot, which manages the Oracle driver too | **23.26.3.0.0**, not 23.26.4.0.0 as here |
+
+</details>
 
 They are not useless: they keep the BOM complete for a project that imports it without having Spring Boot's
 parent POM above it. To
@@ -173,6 +187,11 @@ All versions are those of learning-bom 3.1.1 (as of Nov 2026).
 
 Each of these brings the versions of a whole family of artifacts. They are listed in import order:
 
+<img src="images/tables/README/imported-boms.webp" width="860" alt="Table: Imported BOMs (org.springframework.boot:spring-boot-dependencies, org.springframework.cloud:spring-cloud-dependencies, org.springframework.ai:spring-ai-bom, org.testcontainers:testcontainers-bom, …)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Imported BOMs -->
 | BOM                                                   | Property                 | Version    | Covers                                                    |
 |-------------------------------------------------------|--------------------------|------------|-----------------------------------------------------------|
 | `org.springframework.boot:spring-boot-dependencies`   | `spring-boot.version`    | `4.1.2`    | Spring Boot, Spring, Jackson, Tomcat and many more         |
@@ -181,18 +200,31 @@ Each of these brings the versions of a whole family of artifacts. They are liste
 | `org.testcontainers:testcontainers-bom`               | `testcontainers.version` | `2.0.5`    | Every Testcontainers module                               |
 | `dev.langchain4j:langchain4j-bom`                     | `langchain4j-bom.version` | `1.23.0`  | The LangChain4j core modules                              |
 
+</details>
+
 <a id="42-single-libraries"></a>
 ### <span style="color:hsl(290,80%,58%)">4.2 Single libraries</span>
 
 **Web and API**
 
+<img src="images/tables/README/single-libraries.webp" width="700" alt="Table: Single libraries (org.springdoc:springdoc-openapi-starter-webmvc-ui, -webflux-ui, io.swagger.parser.v3:swagger-parser, org.openapitools:jackson-databind-nullable)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Single libraries -->
 | Artifact | Property | Version | Used for |
 |---|---|---|---|
 | `org.springdoc:springdoc-openapi-starter-webmvc-ui`, `-webflux-ui` | `springdoc.version` | `3.2.0` | OpenAPI document and Swagger UI, for Spring MVC or WebFlux |
 | `io.swagger.parser.v3:swagger-parser` | `swagger-parser.version` | `2.1.48` | Reading an OpenAPI document, for example in a contract test |
 | `org.openapitools:jackson-databind-nullable` | `jackson-databind-nullable.version` | `0.2.13` | Needed by classes that `openapi-generator` creates: tells "field missing" from "field set to `null`" |
 
+</details>
+
 **Monitoring and logging**
+
+<img src="images/tables/README/artifact-property-version-used-for.webp" width="700" alt="Table: Artifact, Property, Version, Used for (de.codecentric:spring-boot-admin-starter-server, -client, org.jolokia:jolokia-support-springboot, io.github.mweirauch:micrometer-jvm-extras, …)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
 
 | Artifact | Property | Version | Used for |
 |---|---|---|---|
@@ -202,13 +234,25 @@ Each of these brings the versions of a whole family of artifacts. They are liste
 | `io.micrometer:context-propagation` | `micrometer-context-propagation.version` | `1.2.1` | Carrying [`ThreadLocal`][ThreadLocal] values such as trace ids into async and reactive code |
 | `net.logstash.logback:logstash-logback-encoder` | `logstash-logback.version` | `9.0` | Log lines as JSON |
 
+</details>
+
 **Scheduling**
+
+<img src="images/tables/README/artifact-property-version-used-for-2.webp" width="700" alt="Table: Artifact, Property, Version, Used for (net.javacrumbs.shedlock:shedlock-spring, -provider-jdbc-template, -provider-redis-spring, -micrometer)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
 
 | Artifact | Property | Version | Used for |
 |---|---|---|---|
 | `net.javacrumbs.shedlock:shedlock-spring`, `-provider-jdbc-template`, `-provider-redis-spring`, `-micrometer` | `shedlock.version` | `7.11.0` | Running a [`@Scheduled`][Scheduled] job on one instance at a time, with a lock in a database or Redis |
 
+</details>
+
 **Documents and AI**
+
+<img src="images/tables/README/artifact-property-version-used-for-3.webp" width="700" alt="Table: Artifact, Property, Version, Used for (org.apache.pdfbox:pdfbox, org.apache.poi:poi-ooxml, net.sourceforge.tess4j:tess4j, com.anthropic:anthropic-java, dev.langchain4j:langchain4j-community-redis)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
 
 | Artifact | Property | Version | Used for |
 |---|---|---|---|
@@ -218,7 +262,13 @@ Each of these brings the versions of a whole family of artifacts. They are liste
 | `com.anthropic:anthropic-java` | `anthropic-java.version` | `3.7.0` | Calling the Claude API directly, without Spring AI |
 | `dev.langchain4j:langchain4j-community-redis` | `langchain4j-redis.version` | `1.23.0-beta33` | LangChain4j with Redis. The community modules have their own beta releases and are not in `langchain4j-bom` |
 
+</details>
+
 **Data and messaging**
+
+<img src="images/tables/README/artifact-property-version-used-for-4.webp" width="700" alt="Table: Artifact, Property, Version, Used for (com.oracle.database.jdbc:ojdbc17, org.apache.avro:avro, io.confluent:kafka-avro-serializer)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
 
 | Artifact | Property | Version | Used for |
 |---|---|---|---|
@@ -226,12 +276,20 @@ Each of these brings the versions of a whole family of artifacts. They are liste
 | `org.apache.avro:avro` | `avro.version` | `1.12.2` | Messages with a schema |
 | `io.confluent:kafka-avro-serializer` | `confluent.version` | `8.4.1` | Avro messages in Kafka with the Schema Registry. Not on Maven Central: `super-pom` adds the Confluent repository |
 
+</details>
+
 **Codes**
+
+<img src="images/tables/README/artifact-property-version-used-for-5.webp" width="700" alt="Table: Artifact, Property, Version, Used for (com.google.zxing:core, javase, dev.samstevens.totp:totp, totp-spring-boot-starter)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
 
 | Artifact | Property | Version | Used for |
 |---|---|---|---|
 | `com.google.zxing:core`, `javase` | `zxing.version` | `3.5.4` | Creating and reading QR codes. `javase` adds image files |
 | `dev.samstevens.totp:totp`, `totp-spring-boot-starter` | `samstevens-totp.version` | `1.7.1` | One-time passwords for two-factor login (TOTP, RFC 6238) |
+
+</details>
 
 <a id="5-which-versions-are-held-back-and-why"></a>
 ## <span style="color:hsl(67,80%,50%)">5. 📌 <a name="h-05-which-versions-are-held-back-and-why"><img src="images/icons/heading/README/05-which-versions-are-held-back-and-why.svg" height="36" align="middle" alt="Which versions are held back, and why?"></a></span>
@@ -321,14 +379,25 @@ mvn dependency:tree -Dincludes=org.apache.pdfbox
 <a id="7-how-is-the-bom-itself-versioned"></a>
 ## <span style="color:hsl(172,80%,58%)">7. 🏷️ <a name="h-07-how-is-the-bom-itself-versioned"><img src="images/icons/heading/README/07-how-is-the-bom-itself-versioned.svg" height="36" align="middle" alt="How is the BOM itself versioned?"></a></span>
 
+<img src="images/tables/README/how-is-the-bom-itself-versioned.webp" width="700" alt="Table: How is the BOM itself versioned? (Patch, Minor, Major)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: How is the BOM itself versioned? -->
 | Part      | Raised when                                                                                                            |
 |-----------|------------------------------------------------------------------------------------------------------------------------|
 | **Patch** | Only version numbers of existing entries change                                                                        |
 | **Minor** | A library or an imported BOM is added                                                                                  |
 | **Major** | An entry is removed, or a change such as another import order can silently give projects different versions            |
 
+</details>
+
 A patch release of the BOM can still contain a major release of a library, so read the list before you
 upgrade.
+
+<img src="images/tables/README/version-date-what-changed.webp" width="700" alt="Table: Version, Date, What changed (3.1.1, 3.1.0, 3.0.1, 3.0.0, 2.1.0, 2.0.0)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
 
 | Version | Date     | What changed |
 |---------|----------|--------------|
@@ -338,6 +407,8 @@ upgrade.
 | 3.0.0   | Sep 2026 | Removed the Resilience4j entries: Spring Cloud decides the version (section 5.1) |
 | 2.1.0   | Sep 2026 | Added `resilience4j-spring-boot4`. Do not use this version (section 5.1) |
 | 2.0.0   | Sep 2026 | Testcontainers 2.x with its new module names; `resilience4j-bom` in place of single entries |
+
+</details>
 
 <!-- Classes mentioned above, linked to their source. -->
 
